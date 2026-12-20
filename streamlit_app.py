@@ -2234,10 +2234,21 @@ def main_app():
     """, unsafe_allow_html=True)
     # Excel upload section
     if st.session_state.get('show_upload', False):
+        from pathlib import Path
+
         try:
-            sample_data = base64.b64encode(open("Side Bar Files/Sample.xlsx", "rb").read()).decode("utf-8")
+            sample_file_path = (
+                Path(__file__).resolve().parent
+                / "Side Bar Files"
+                / "SPEC Files"
+                / "Upload Sample.xlsx"
+            )
+
+            with open(sample_file_path, "rb") as sample_file:
+                sample_data = base64.b64encode(sample_file.read()).decode("utf-8")
+
         except FileNotFoundError:
-            st.error("Sample file not found")
+            st.error(f"Sample file not found: {sample_file_path}")
             sample_data = ""
         st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
         st.markdown(f"""
